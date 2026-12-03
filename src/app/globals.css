@@ -1,54 +1,172 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: #1B5E6B;
-  --color-primary-dark: #134850;
-  --color-primary-light: #2A8A9B;
-  --color-secondary: #D4436A;
-  --color-secondary-light: #E8658A;
-  --color-accent: #E8A838;
-  --color-accent-light: #F0C060;
-  --color-warm-bg: #FDFAF5;
-  --color-warm-card: #FFF8F0;
-  --color-text-dark: #2D3436;
-  --color-text-muted: #636E72;
-  --color-text-light: #B2BEC3;
-  --color-border: #DFE6E9;
-  --color-success: #00B894;
-  --font-heading: var(--font-playfair);
-  --font-body: var(--font-noto-sans);
+/* ==========================================================================
+   DESIGN SYSTEM — colours come from the school logo:
+   magenta background · sunshine orange · leaf green · sky blue
+   ========================================================================== */
+@theme {
+  --color-brand: #b0185e;        /* logo magenta, darkened for readable text */
+  --color-brand-bright: #d6338a; /* logo magenta */
+  --color-brand-dark: #7d0f43;
+  --color-brand-50: #fdf1f7;
+  --color-brand-100: #fadcea;
+
+  --color-sun: #f59f0a;
+  --color-sun-dark: #a85c00;
+  --color-sun-50: #fff6e6;
+  --color-leaf: #2f9e44;
+  --color-leaf-dark: #1f6f30;
+  --color-leaf-50: #ebf7ed;
+  --color-sky: #1c7ed6;
+  --color-sky-dark: #135ea3;
+  --color-sky-50: #e8f2fc;
+
+  --color-ink: #1d1b2e;
+  --color-muted: #54526a;
+  --color-line: #ebe4e9;
+  --color-cream: #fff9f3;
+  --color-sand: #fbefe4;
+
+  --font-heading: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-noto-sans), var(--font-noto-ml), system-ui, sans-serif;
+
+  --radius-xl2: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(29 27 46 / 0.04), 0 8px 24px -8px rgb(29 27 46 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(29 27 46 / 0.05), 0 18px 40px -12px rgb(29 27 46 / 0.22);
+
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
-:root {
-  --background: #FDFAF5;
-  --foreground: #2D3436;
-}
-
-/* Smooth scrolling */
+/* Readable by default (17px), bigger with the "A+" button (19px) */
 html {
+  font-size: 106.25%;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
+html.large-text { font-size: 118.75%; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body, "Noto Sans", sans-serif);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Heading font */
 h1, h2, h3, h4 {
-  font-family: var(--font-heading, "Playfair Display", serif);
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+/* Malayalam reads better in the sans font with a little more line-height */
+html[lang="ml"] h1, html[lang="ml"] h2, html[lang="ml"] h3, html[lang="ml"] h4 {
+  font-family: var(--font-noto-ml), var(--font-noto-sans), sans-serif;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+html[lang="ml"] body { line-height: 1.8; }
+
+:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Reduced motion support */
+::selection { background: var(--color-brand-100); }
+
+/* Four-colour stripe from the logo — the site's signature detail */
+.brand-stripe {
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--color-sun) 0 25%, var(--color-leaf) 25% 50%,
+    var(--color-sky) 50% 75%, var(--color-brand-bright) 75% 100%);
+}
+
+/* Reusable bits */
+@utility container-x {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+  &:active { transform: scale(0.97); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+@utility card {
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl2);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--color-line);
+  border-radius: 0.85rem;
+  background: white;
+  color: var(--color-ink);
+  transition: border-color 0.15s;
+  &:focus { outline: none; border-color: var(--color-sky); }
+}
+
+/* Skip link for keyboard / screen-reader users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-ink);
+  color: white;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+.skip-link:focus { left: 0.5rem; }
+
+/* Scroll-reveal: only animates when the visitor has not asked for reduced motion */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: var(--animate-fade-up); animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -56,115 +174,6 @@ h1, h2, h3, h4 {
   }
 }
 
-/* Focus visible styles for accessibility */
-:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Skip to content link */
-.skip-link {
-  position: absolute;
-  left: -10000px;
-  top: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  z-index: 9999;
-}
-
-.skip-link:focus {
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  width: auto;
-  height: auto;
-  padding: 1rem 1.5rem;
-  background: var(--color-primary);
-  color: white;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  z-index: 9999;
-}
-
-/* News ticker animation */
-@keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-ticker {
-  animation: ticker 30s linear infinite;
-}
-
-.animate-ticker:hover {
-  animation-play-state: paused;
-}
-
-/* Counter animation */
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-count-up {
-  animation: countUp 0.6s ease-out forwards;
-}
-
-/* Fade in animation */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.7s ease-out forwards;
-}
-
-/* Subtle pulse for CTA */
-@keyframes subtlePulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 67, 106, 0.4); }
-  50% { box-shadow: 0 0 0 12px rgba(212, 67, 106, 0); }
-}
-
-.animate-subtle-pulse {
-  animation: subtlePulse 3s ease-in-out infinite;
-}
-
-/* Timeline connector */
-.timeline-connector::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(to bottom, var(--color-primary), var(--color-accent));
-  transform: translateX(-50%);
-}
-
-@media (max-width: 768px) {
-  .timeline-connector::before {
-    left: 24px;
-  }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-warm-bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-primary-light);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
-}
+/* Hide scrollbar for horizontal chip rows while keeping them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

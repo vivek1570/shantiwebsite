@@ -1,0 +1,58 @@
+{
+  "activities-collage": {
+    "w": 1080,
+    "h": 1080
+  },
+  "activity-hall": {
+    "w": 1200,
+    "h": 1600
+  },
+  "brochure-1": {
+    "w": 1200,
+    "h": 1600
+  },
+  "brochure-2": {
+    "w": 1200,
+    "h": 1600
+  },
+  "brochure-3": {
+    "w": 1200,
+    "h": 1600
+  },
+  "classroom": {
+    "w": 1200,
+    "h": 1600
+  },
+  "logo": {
+    "w": 713,
+    "h": 694
+  },
+  "morning-assembly": {
+    "w": 1200,
+    "h": 1600
+  },
+  "school-buses": {
+    "w": 1200,
+    "h": 1600
+  },
+  "school-campus": {
+    "w": 1200,
+    "h": 1600
+  },
+  "school-entrance": {
+    "w": 1200,
+    "h": 1600
+  },
+  "school-family-2": {
+    "w": 1600,
+    "h": 1200
+  },
+  "school-family": {
+    "w": 1600,
+    "h": 1200
+  },
+  "vocational-tailoring": {
+    "w": 1200,
+    "h": 1600
+  }
+}

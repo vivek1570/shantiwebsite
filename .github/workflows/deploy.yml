@@ -1,8 +1,18 @@
+# Alternative hosting: GitHub Pages (free).
+# The recommended host is Cloudflare Pages — see WEBSITE_GUIDE.md, Part 3.
+# Use this workflow only if you host on GitHub Pages WITH a custom domain
+# (without a custom domain, GitHub serves the site from /<repo-name>/ and links break).
+#
+# Settings it reads (GitHub repo → Settings → Secrets and variables → Actions → Variables):
+#   NEXT_PUBLIC_SHEETS_API_URL, NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_GOOGLE_SHEET_URL
+
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "30 0 * * *" # every day at 6:00 AM India time — refreshes news/events for Google
   workflow_dispatch:
 
 permissions:
@@ -17,24 +27,19 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SHEETS_API_URL: ${{ vars.NEXT_PUBLIC_SHEETS_API_URL }}
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      NEXT_PUBLIC_GOOGLE_SHEET_URL: ${{ vars.NEXT_PUBLIC_GOOGLE_SHEET_URL }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
 
