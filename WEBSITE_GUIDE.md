@@ -172,6 +172,12 @@ git push
 
 From now on, **every `git push` updates the website automatically.**
 
+> **Created a "Worker" instead of "Pages"?** (Cloudflare now often suggests Workers; the deploy command is `npx wrangler deploy`.) That works too. The included `wrangler.jsonc` tells it to upload the `out` folder.
+> - **Build command:** `npm run build` · **Deploy command:** `npx wrangler deploy`
+> - Put the `NEXT_PUBLIC_…` values under **Settings → Build → Variables and secrets** (they are needed *while building*, not at runtime).
+> - The Worker name in `wrangler.jsonc` (`"name"`) must match the Worker's name in Cloudflare.
+> - Without `wrangler.jsonc`, Wrangler tries to set up a Next.js server ("OpenNext") and fails with `pages-manifest.json … ENOENT`.
+
 ### 4.3 Auto-rebuild when the admin adds news (recommended for SEO)
 
 Admin changes appear on the site immediately, because the site reads the Sheet live. For Google to also see new news and events in the pre-built pages, let the Sheet trigger a rebuild:

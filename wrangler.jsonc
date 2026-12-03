@@ -1,0 +1,13 @@
+// Cloudflare Workers config: serves the static site that `npm run build` writes to ./out
+// (no server code — just files). Having this file stops `wrangler deploy` from
+// trying to set up the OpenNext server adapter, which this site does not need.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shantiwebsite",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
